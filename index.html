@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>AutoWorth — Car Price Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AutoWorth home"><span class="brand-mark">A</span><span>auto<span class="brand-light">worth</span></span></a>
+    <nav><a class="active" href="#predict">Predictor</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-text">Market insights</span><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SMARTER SELLING STARTS HERE</div>
+        <h1>Know what your<br><span>car is worth.</span></h1>
+        <p>Get an instant estimated resale value with a few details about your car. Make your next move with confidence.</p>
+        <div class="hero-points"><span><i>✓</i> Quick estimate</span><span><i>✓</i> Data-led insights</span><span><i>✓</i> Free to use</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="visual-label"><span class="pulse"></span> YOUR CAR, VALUED</div>
+        <svg class="car-art" viewBox="0 0 680 300" role="img" aria-label="Stylized premium car illustration">
+          <defs><linearGradient id="body" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5f8ff"/><stop offset=".48" stop-color="#aabbd2"/><stop offset="1" stop-color="#526985"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#28445f"/><stop offset="1" stop-color="#101d30"/></linearGradient></defs>
+          <ellipse cx="350" cy="250" rx="260" ry="22" fill="#030914" opacity=".55"/>
+          <path d="M95 198 L122 158 Q143 142 203 132 L269 70 Q290 52 330 50 L439 58 Q471 61 496 91 L553 148 Q583 157 596 177 L604 211 Q600 227 576 229 L110 229 Q83 225 95 198Z" fill="url(#body)" stroke="#f4f8ff" stroke-opacity=".6" stroke-width="2"/>
+          <path d="M224 128 L280 76 Q294 65 327 65 L370 67 L371 128Z" fill="url(#glass)" stroke="#d9e8fa" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M385 68 L434 73 Q455 76 473 98 L500 129 L385 129Z" fill="url(#glass)" stroke="#d9e8fa" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M376 67 L378 131" stroke="#7f91a8" stroke-width="3"/>
+          <path d="M120 165 Q203 145 269 145 L506 145" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M105 193 Q135 183 166 188" stroke="#ffb36b" stroke-width="7" stroke-linecap="round"/>
+          <path d="M540 171 Q572 170 590 185" stroke="#ff6e69" stroke-width="8" stroke-linecap="round"/>
+          <path d="M181 216 L524 216" stroke="#34465d" stroke-width="3" opacity=".7"/>
+          <circle cx="211" cy="225" r="42" fill="#0b1423" stroke="#71839b" stroke-width="7"/><circle cx="211" cy="225" r="23" fill="#9bacc0"/><circle cx="211" cy="225" r="9" fill="#24364d"/>
+          <circle cx="505" cy="225" r="42" fill="#0b1423" stroke="#71839b" stroke-width="7"/><circle cx="505" cy="225" r="23" fill="#9bacc0"/><circle cx="505" cy="225" r="9" fill="#24364d"/>
+          <path d="M294 155 L294 163 M455 155 L455 163" stroke="#667b94" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="floating-card"><span class="mini-icon">↗</span><div><small>RESALE VALUE</small><strong>Make an informed move</strong></div></div>
+        <div class="visual-caption">A clearer picture of your car's value.</div>
+      </div>
+    </section>
+
+    <section class="workspace" id="predict">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRICE ESTIMATOR</div><h2>Tell us about your car</h2><p>The more accurate your details, the more useful your estimate.</p></div><div class="step-pill"><span>01</span> Vehicle details</div></div>
+      <div class="predict-grid">
+        <form class="form-card" id="carForm">
+          <div class="form-section">
+            <div class="form-title"><span class="number">01</span><div><h3>Car details</h3><p>Start with the basics</p></div></div>
+            <div class="fields two">
+              <label>Brand<select id="brand" required><option value="Maruti">Maruti Suzuki</option><option value="Hyundai">Hyundai</option><option value="Tata">Tata</option><option value="Honda">Honda</option><option value="Toyota">Toyota</option><option value="Mahindra">Mahindra</option><option value="Kia">Kia</option><option value="Renault">Renault</option><option value="Volkswagen">Volkswagen</option><option value="Ford">Ford</option></select></label>
+              <label>Manufacturing year<div class="range-wrap"><input id="year" type="range" min="2005" max="2026" value="2019"><output id="yearOut">2019</output></div></label>
+              <label>Fuel type<select id="fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option><option>Electric</option></select></label>
+              <label>Number of seats<select id="seats"><option>5</option><option>4</option><option>6</option><option>7</option><option>8</option></select></label>
+            </div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="form-section">
+            <div class="form-title"><span class="number">02</span><div><h3>Usage & ownership</h3><p>How much has it travelled?</p></div></div>
+            <div class="fields two">
+              <label>Kilometres driven<input id="km" type="number" min="0" max="1000000" step="1000" value="50000" required><small class="hint">Total distance covered (km)</small></label>
+              <label>Previous owners<select id="owner"><option value="1">First Owner</option><option value="2">Second Owner</option><option value="3">Third Owner</option><option value="4">Fourth & Above Owner</option><option value="5">Test Drive Car</option></select></label>
+              <label>Seller type<select id="seller"><option>Individual</option><option>Dealer</option><option>Trustmark Dealer</option></select></label>
+              <div class="field-label">Transmission<div class="segmented"><input type="radio" name="transmission" id="manual" value="Manual" checked><label for="manual">Manual</label><input type="radio" name="transmission" id="automatic" value="Automatic"><label for="automatic">Automatic</label></div></div>
+            </div>
+          </div>
+          <div class="form-divider"></div>
+          <div class="form-section">
+            <div class="form-title"><span class="number">03</span><div><h3>Engine & performance</h3><p>A few technical details</p></div></div>
+            <div class="fields three">
+              <label>Mileage (kmpl)<input id="mileage" type="number" min="1" max="50" step=".1" value="18"></label>
+              <label>Engine (CC)<input id="engine" type="number" min="500" max="8000" step="50" value="1200"></label>
+              <label>Max power (bhp)<input id="power" type="number" min="20" max="1000" step="1" value="80"></label>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit"><span>Estimate my car's value</span><b>→</b></button>
+          <p class="form-footnote"><span>⌑</span> Your information stays in this browser demo.</p>
+        </form>
+
+        <aside class="result-card" id="resultCard">
+          <div class="result-top"><span class="result-icon">₹</span><span class="live-label"><i></i> READY TO ESTIMATE</span></div>
+          <div class="result-intro"><h3>Your estimate<br>will appear here.</h3><p>Complete the vehicle details and select the button to see an estimated resale value.</p></div>
+          <div class="result-placeholder"><div class="placeholder-ring"><span>₹</span></div><div class="placeholder-line"></div><div class="placeholder-line short"></div></div>
+          <div class="result-bottom"><div><span>ESTIMATE RANGE</span><strong>—</strong></div><div><span>VALUATION TYPE</span><strong>Indicative</strong></div></div>
+          <div class="disclaimer">This interface currently uses a demo estimate. Connect your trained model to display real ML predictions.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="eyebrow"><span class="eyebrow-line"></span> SIMPLE BY DESIGN</div><h2>From details to decision<br><span>in three steps.</span></h2>
+      <div class="steps">
+        <article><span class="step-no">01</span><div class="step-icon">⌕</div><h3>Enter your details</h3><p>Add your car's make, age, mileage and performance information.</p></article>
+        <article><span class="step-no">02</span><div class="step-icon">⌁</div><h3>Analyse the data</h3><p>Your inputs are prepared for the valuation model to assess.</p></article>
+        <article><span class="step-no">03</span><div class="step-icon">₹</div><h3>See your estimate</h3><p>Review an indicative resale value and a typical estimate range.</p></article>
+      </div>
+    </section>
+    <section class="about-strip" id="about"><div><div class="eyebrow"><span class="eyebrow-line"></span> BUILT FOR BETTER DECISIONS</div><h2>A little more clarity.<br><span>A lot more confidence.</span></h2></div><p>AutoWorth is a car resale value prediction interface inspired by your Car Price Predictor project. It is designed to make vehicle valuation simple, approachable and easy to understand.</p></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">A</span><span>auto<span class="brand-light">worth</span></span></a><span>Car Price Predictor · Project interface</span><span>Made for smarter car decisions <b>✦</b></span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
